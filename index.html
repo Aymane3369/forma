@@ -1,0 +1,426 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Du localhost à la production - WEB & DEVOPS ACADEMY</title>
+    <style>
+        /* --- PALETTE DE COULEURS CLAIRE --- */
+        :root {
+            --bg-main: #f8fafc;       /* Fond principal très clair */
+            --bg-card: #ffffff;       /* Fond des cartes */
+            --text-main: #334155;     /* Texte principal (gris foncé) */
+            --text-heading: #0f172a;  /* Texte des titres (presque noir) */
+            --text-muted: #64748b;    /* Texte secondaire */
+            --primary: #2563eb;       /* Bleu roi */
+            --primary-hover: #1d4ed8;
+            --accent: #f59e0b;        /* Orange/Ambre pour les CTA */
+            --accent-hover: #d97706;
+            --accent-text: #ffffff;   /* Texte sur le bouton orange */
+            --border: #e2e8f0;        /* Bordures subtiles */
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body { 
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; 
+            background-color: var(--bg-main); 
+            color: var(--text-main); 
+            line-height: 1.6; 
+            padding-bottom: 80px; 
+        }
+        .container { max-width: 1000px; margin: 0 auto; padding: 0 20px; }
+        h1, h2, h3, h4 { color: var(--text-heading); line-height: 1.2; }
+        p { margin-bottom: 1.5rem; font-size: 1.1rem; }
+        
+        /* --- BOUTONS --- */
+        .btn { 
+            display: inline-block; 
+            background-color: var(--primary); 
+            color: white; 
+            padding: 18px 40px; 
+            font-size: 1.2rem; 
+            font-weight: 600; 
+            border-radius: 8px; 
+            text-align: center; 
+            transition: all 0.2s ease; 
+            cursor: pointer; 
+            border: none; 
+            text-decoration: none !important; 
+            box-shadow: 0 4px 6px -1px rgba(37, 99, 235, 0.2); 
+        }
+        .btn:hover { background-color: var(--primary-hover); transform: translateY(-2px); box-shadow: 0 6px 8px -1px rgba(37, 99, 235, 0.3); }
+        
+        .btn-accent { 
+            background-color: var(--accent); 
+            color: var(--accent-text); 
+            box-shadow: 0 4px 6px -1px rgba(245, 158, 11, 0.2); 
+        }
+        .btn-accent:hover { background-color: var(--accent-hover); box-shadow: 0 6px 8px -1px rgba(245, 158, 11, 0.3); }
+        
+        .btn-outline { 
+            background-color: transparent; 
+            border: 2px solid var(--primary); 
+            color: var(--primary); 
+            padding: 12px 30px; 
+            font-size: 1rem; 
+            box-shadow: none; 
+        }
+        .btn-outline:hover { background-color: #eff6ff; transform: translateY(-2px); }
+        
+        .sub-cta { display: block; margin-top: 15px; font-size: 0.9rem; color: var(--text-muted); }
+
+        /* --- SECTIONS --- */
+        section { padding: 80px 0; border-bottom: 1px solid var(--border); }
+        .section-title { font-size: 2.2rem; margin-bottom: 2rem; text-align: center; color: var(--text-heading); }
+
+        /* --- HERO --- */
+        .hero { padding: 100px 0; background: linear-gradient(135deg, #eff6ff 0%, var(--bg-main) 100%); border-bottom: none; }
+        .hero-content { display: flex; align-items: center; gap: 50px; }
+        .hero-text { flex: 1; }
+        .hero-text h1 { font-size: 3.2rem; margin-bottom: 1.5rem; color: var(--text-heading); font-weight: 800; letter-spacing: -0.5px; }
+        .hero-text p { font-size: 1.3rem; margin-bottom: 2rem; color: var(--text-muted); }
+        .hero-image { flex: 1; text-align: center; }
+        .hero-image img { max-width: 100%; height: auto; border-radius: 12px; box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04); }
+
+        /* --- GRILLES & CARTES --- */
+        .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 30px; }
+        .card { 
+            background-color: var(--bg-card); 
+            padding: 30px; 
+            border-radius: 12px; 
+            border: 1px solid var(--border); 
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05); 
+            transition: transform 0.3s ease, box-shadow 0.3s ease; 
+        }
+        .card:hover { transform: translateY(-5px); box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1); }
+        .card h3 { color: var(--primary); margin-bottom: 15px; font-size: 1.3rem; }
+        
+        /* --- LISTES --- */
+        .check-list { list-style: none; }
+        .check-list li { position: relative; padding-left: 30px; margin-bottom: 15px; font-size: 1.05rem; }
+        .check-list li::before { content: '✓'; position: absolute; left: 0; top: 0; color: var(--primary); font-weight: bold; font-size: 1.2rem; }
+
+        /* --- VIDÉOS --- */
+        .video-feature { display: flex; align-items: center; gap: 40px; background: var(--bg-card); padding: 40px; border-radius: 16px; border-left: 6px solid var(--accent); box-shadow: 0 4px 6px -1px rgba(0,0,0,0.05); }
+        .video-feature-text { flex: 1; }
+        .video-feature-img { flex: 1; text-align: center; }
+
+        /* --- PROJET FORMA --- */
+        .forma-section { display: flex; align-items: center; gap: 40px; }
+        .forma-img { flex: 1; }
+        .forma-img img { width: 100%; border-radius: 12px; border: 1px solid var(--border); box-shadow: 0 10px 15px -3px rgba(0,0,0,0.1); }
+        .forma-text { flex: 1; }
+
+        /* --- TÉMOIGNAGES --- */
+        .testimonial { background: var(--bg-card); padding: 30px; border-radius: 12px; font-style: italic; position: relative; border: 1px solid var(--border); box-shadow: 0 4px 6px -1px rgba(0,0,0,0.05); }
+        .testimonial::before { content: '“'; font-family: Georgia, serif; font-size: 5rem; color: var(--primary); position: absolute; top: 0px; left: 20px; opacity: 0.1; line-height: 1; }
+        .author { display: flex; align-items: center; margin-top: 20px; font-style: normal; font-size: 0.9rem; }
+        .author-avatar { width: 45px; height: 45px; background: #eff6ff; color: var(--primary); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: bold; margin-right: 15px; }
+        .author strong { color: var(--text-heading); display: block; }
+
+        /* --- TABLEAU --- */
+        .table-offer { width: 100%; border-collapse: collapse; margin: 30px 0; background: var(--bg-card); border-radius: 12px; overflow: hidden; box-shadow: 0 4px 6px -1px rgba(0,0,0,0.05); border: 1px solid var(--border); }
+        .table-offer th, .table-offer td { padding: 18px 25px; text-align: left; border-bottom: 1px solid var(--border); }
+        .table-offer th { background-color: #f8fafc; color: var(--text-heading); font-weight: 600; }
+        .table-offer tr:last-child td { font-weight: 700; font-size: 1.3rem; color: var(--accent); border-bottom: none; background-color: #fffbeb; }
+
+        /* --- FAQ --- */
+        .faq-item { margin-bottom: 20px; background: var(--bg-card); padding: 25px; border-radius: 12px; border: 1px solid var(--border); box-shadow: 0 2px 4px -1px rgba(0,0,0,0.02); }
+        .faq-item h4 { color: var(--text-heading); margin-bottom: 10px; font-size: 1.1rem; }
+        .faq-item p { margin-bottom: 0; font-size: 1rem; color: var(--text-muted); }
+
+        /* --- STICKY BOTTOM BAR --- */
+        .sticky-bar { 
+            position: fixed; bottom: 0; left: 0; width: 100%; 
+            background: rgba(255, 255, 255, 0.95); 
+            backdrop-filter: blur(10px); 
+            padding: 15px 20px; 
+            display: flex; justify-content: space-between; align-items: center; 
+            border-top: 1px solid var(--border); 
+            z-index: 100; 
+            box-shadow: 0 -4px 6px -1px rgba(0,0,0,0.05); 
+        }
+        .sticky-bar-text { font-weight: 700; color: var(--text-heading); }
+        .sticky-bar-price { color: var(--text-heading); font-weight: 800; font-size: 1.4rem; margin-right: 20px; }
+        .sticky-bar .btn { padding: 10px 25px; font-size: 1.05rem; }
+
+        /* --- MODALE EXTRAIT --- */
+        .modal-overlay { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(15, 23, 42, 0.6); z-index: 1000; align-items: center; justify-content: center; }
+        .modal-content { background: var(--bg-card); padding: 35px; border-radius: 16px; width: 100%; max-width: 480px; position: relative; box-shadow: 0 25px 50px -12px rgba(0,0,0,0.25); }
+        .close-modal { position: absolute; top: 15px; right: 20px; font-size: 1.8rem; color: var(--text-muted); cursor: pointer; background: none; border: none; transition: 0.2s; }
+        .close-modal:hover { color: var(--text-heading); transform: scale(1.1); }
+        .modal-tabs { display: flex; margin-bottom: 25px; border-bottom: 1px solid var(--border); }
+        .modal-tab { flex: 1; padding: 12px; text-align: center; cursor: pointer; color: var(--text-muted); font-weight: 600; border-bottom: 2px solid transparent; background: none; border-top: none; border-left: none; border-right: none; font-size: 1rem; }
+        .modal-tab.active { color: var(--primary); border-bottom-color: var(--primary); }
+        .tab-content { display: none; }
+        .tab-content.active { display: block; }
+        .form-group { margin-bottom: 18px; text-align: left; }
+        .form-group label { display: block; margin-bottom: 8px; font-size: 0.9rem; font-weight: 600; color: var(--text-heading); }
+        .form-group input { width: 100%; padding: 12px 15px; border-radius: 8px; border: 1px solid #cbd5e1; background: #f8fafc; color: var(--text-heading); font-size: 1rem; transition: 0.2s; }
+        .form-group input:focus { outline: none; border-color: var(--primary); box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1); background: #ffffff; }
+        .error-text { color: #ef4444; font-size: 0.9rem; margin-top: 10px; display: none; text-align: center; }
+        .success-text { color: #10b981; font-size: 0.9rem; margin-top: 10px; display: none; text-align: center; font-weight: 600; }
+
+        /* --- RESPONSIVE --- */
+        @media (max-width: 768px) {
+            .hero { padding: 60px 0; }
+            .hero-content, .forma-section, .video-feature { flex-direction: column; text-align: center; }
+            .hero-text h1 { font-size: 2.4rem; }
+            .btn { width: 100%; }
+            .btn-outline { width: auto; }
+            
+            /* Correction de la barre du bas sur mobile */
+            .sticky-bar-text { display: none; }
+            .sticky-bar > div { width: 100%; justify-content: space-between; }
+            .sticky-bar-price { white-space: nowrap; margin-right: 10px; }
+            .sticky-bar .btn { width: auto; flex: 1; padding: 12px 20px; font-size: 1rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- HERO -->
+    <header class="hero">
+        <div class="container hero-content">
+            <div class="hero-text">
+                <h1>Du localhost à la production</h1>
+                <p>La méthode complète (62 pages + 17 vidéos) pour déployer votre application web comme un pro. Maîtrisez Git, Vercel, Docker et la sécurité.</p>
+                <a href="https://buy.stripe.com/6oU4gs5bTeOk7h9dUZ5Vu08" class="btn">Obtenir la formation — 39 €</a>
+                <span class="sub-cta">Garantie 14 jours · PDF + EPUB + Vidéos</span>
+            </div>
+            <div class="hero-image">
+                <img src="https://i.postimg.cc/CxQzbSj1/1796944226199.jpg" alt="Couverture de l'ebook Du localhost à la production">
+            </div>
+        </div>
+    </header>
+
+    <!-- BÉNÉFICES -->
+    <section>
+        <div class="container">
+            <h2 class="section-title">Pourquoi cette formation ?</h2>
+            <div class="grid-3">
+                <div class="card">
+                    <h3>🎯 Vous saurez déployer</h3>
+                    <p>Pas seulement « cliquer sur Deploy ». Vous comprendrez le pourquoi de chaque étape et saurez diagnostiquer les erreurs.</p>
+                </div>
+                <div class="card">
+                    <h3>🛡️ Vous déployez en sécurité</h3>
+                    <p>HTTPS, variables d'environnement, authentification, CORS : les 5 protections que 90% des projets amateurs oublient.</p>
+                </div>
+                <div class="card">
+                    <h3>⚙️ Vous travaillez comme une équipe pro</h3>
+                    <p>Pipeline CI/CD avec GitHub Actions, Docker, environnements dev/staging/prod, rollback en un clic.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- LE PROJET FORMA -->
+    <section style="background-color: #ffffff;">
+        <div class="container forma-section">
+            <div class="forma-img">
+                <img src="https://i.postimg.cc/C5hqmJdP/1796945944967.jpg" alt="Aperçu de l'application Forma">
+            </div>
+            <div class="forma-text">
+                <h2 class="section-title" style="text-align: left;">Le projet fil rouge : <span style="color: var(--accent);">Forma</span></h2>
+                <p>Pourquoi un projet fil rouge ? Parce qu'on n'apprend pas à nager en lisant un livre sur la natation. <strong>Forma</strong> (une plateforme de formation minimaliste) est votre terrain de jeu.</p>
+                <ul class="check-list">
+                    <li>Vous allez la sécuriser avec bcrypt et JWT.</li>
+                    <li>Vous allez la déployer sur Vercel avec un nom de domaine.</li>
+                    <li>Vous allez l'emballer dans Docker.</li>
+                    <li>Vous allez mettre en place un pipeline CI/CD.</li>
+                </ul>
+                <p style="font-size: 0.9rem; color: var(--text-muted); margin-top: 20px;">Déployer votre propre projet deviendra un jeu d'enfant.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- LES VIDÉOS -->
+    <section>
+        <div class="container">
+            <div class="video-feature">
+                <div class="video-feature-text">
+                    <h2 class="section-title" style="text-align: left;">Des vidéos courtes et efficaces</h2>
+                    <p>Marre des formations de 10 heures où l'on s'endort ? Chaque concept clé est expliqué en <strong>1 à 3 minutes</strong>.</p>
+                    <p>Format micro-learning, idéal pour réviser sur votre téléphone ou pendant une pause. Vous avez une question sur une commande ? Regardez la vidéo, appliquez, c'est terminé.</p>
+                    <ul class="check-list">
+                        <li>17 vidéos exclusives</li>
+                        <li>Accessibles sur mobile</li>
+                        <li>Mises à jour gratuites</li>
+                    </ul>
+                </div>
+                <div class="video-feature-img">
+                    <!-- Représentation visuelle du téléphone -->
+                    <div style="background: #f1f5f9; width: 200px; height: 350px; border-radius: 30px; border: 8px solid #cbd5e1; display: flex; align-items: center; justify-content: center; margin: 0 auto; box-shadow: 0 10px 15px -3px rgba(0,0,0,0.1);">
+                        <span style="font-size: 3rem;">📱</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- TÉMOIGNAGES -->
+    <section style="background-color: #ffffff;">
+        <div class="container">
+            <h2 class="section-title">Ils ont testé la méthode</h2>
+            <div class="grid-3">
+                <div class="testimonial">
+                    <p style="margin-bottom: 15px; position: relative; z-index: 2;">Enfin un livre qui explique le DevOps sans jargon. J'ai déployé mon app React en 2 heures au lieu de galérer pendant 2 semaines.</p>
+                    <div class="author">
+                        <div class="author-avatar">JD</div>
+                        <div>
+                            <strong>Jean D.</strong>
+                            <span style="font-size: 0.8rem; color: var(--text-muted);">Développeur Frontend</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="testimonial">
+                    <p style="margin-bottom: 15px; position: relative; z-index: 2;">Le projet Forma est génial. On ne code pas dans le vide, on a une vraie app à déployer. Les vidéos de 2 minutes sont parfaites.</p>
+                    <div class="author">
+                        <div class="author-avatar">SM</div>
+                        <div>
+                            <strong>Sophie M.</strong>
+                            <span style="font-size: 0.8rem; color: var(--text-muted);">Étudiante en informatique</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="testimonial">
+                    <p style="margin-bottom: 15px; position: relative; z-index: 2;">J'avais peur de Docker et de la CI/CD. Maintenant, mon pipeline est automatisé sur GitHub Actions. Un gain de temps fou.</p>
+                    <div class="author">
+                        <div class="author-avatar">AL</div>
+                        <div>
+                            <strong>Alex L.</strong>
+                            <span style="font-size: 0.8rem; color: var(--text-muted);">Développeur autodidacte</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <p style="text-align: center; font-size: 0.8rem; color: var(--text-muted); margin-top: 30px;">*Emplacements réservés aux futurs retours de vos lecteurs.</p>
+        </div>
+    </section>
+
+    <!-- OFFRE -->
+    <section id="acheter">
+        <div class="container" style="max-width: 700px;">
+            <h2 class="section-title">Ce que vous recevez</h2>
+            <table class="table-offer">
+                <tr><th>Contenu</th><th style="text-align: right;">Valeur</th></tr>
+                <tr><td>Ebook complet (62 pages) — PDF</td><td style="text-align: right;">39 €</td></tr>
+                <tr><td>Version EPUB (liseuse, tablette)</td><td style="text-align: right;">Inclus</td></tr>
+                <tr><td>17 vidéos de formation (Micro-learning)</td><td style="text-align: right;">29 €</td></tr>
+                <tr><td>10 fichiers sources prêts à l'emploi</td><td style="text-align: right;">29 €</td></tr>
+                <tr><td>Total</td><td style="text-align: right; text-decoration: line-through; color: var(--text-muted); font-weight: normal;">97 €</td></tr>
+                <tr><td>Votre prix aujourd'hui</td><td style="text-align: right; font-size: 1.5rem;">39 €</td></tr>
+            </table>
+
+            <div style="text-align: center; margin-top: 40px;">
+                <div style="margin-bottom: 30px; padding-bottom: 30px; border-bottom: 1px dashed var(--border);">
+                    <p style="font-size: 1rem; color: var(--text-muted); margin-bottom: 15px;">Pas encore sûr ? Téléchargez les 10 premières pages.</p>
+                    <button onclick="openModal()" class="btn btn-outline">📖 Obtenir l'extrait gratuit</button>
+                </div>
+                <a href="https://buy.stripe.com/6oU4gs5bTeOk7h9dUZ5Vu08" class="btn btn-accent" style="width: 100%;">Obtenir la formation — 39 €</a>
+                <p class="sub-cta" style="margin-top: 15px;">Garantie satisfait ou remboursé 14 jours.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ -->
+    <section style="background-color: #ffffff;">
+        <div class="container" style="max-width: 800px;">
+            <h2 class="section-title">Questions fréquentes</h2>
+            <div class="faq-item">
+                <h4>Comment fonctionnent les vidéos ?</h4>
+                <p>Après votre achat, vous recevrez un email avec un mot de passe. Il vous suffira de vous rendre sur notre Espace Membre pour regarder les vidéos directement depuis votre navigateur.</p>
+            </div>
+            <div class="faq-item">
+                <h4>Comment fonctionnent les mises à jour à vie ?</h4>
+                <p>Dès qu'une nouvelle version est publiée, votre accès est automatiquement mis à jour. Retrouvez simplement le lien de votre commande pour télécharger la dernière version.</p>
+            </div>
+            <div class="faq-item">
+                <h4>J'utilise Vue ou Laravel, est-ce que ça marche ?</h4>
+                <p>Oui. Les principes (Git, CI/CD, Docker, environnements) sont indépendants du framework. Les exemples utilisent React/Node, mais chaque chapitre précise les équivalents.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- STICKY BAR -->
+    <div class="sticky-bar">
+        <div class="sticky-bar-text">Du localhost à la production</div>
+        <div style="display: flex; align-items: center;">
+            <span class="sticky-bar-price">39 €</span>
+            <a href="https://buy.stripe.com/6oU4gs5bTeOk7h9dUZ5Vu08" class="btn btn-accent">Acheter</a>
+        </div>
+    </div>
+
+    <!-- MODALE EXTRAIT -->
+    <div id="extraitModal" class="modal-overlay">
+        <div class="modal-content">
+            <button class="close-modal" onclick="closeModal()">&times;</button>
+            <h2 style="text-align: center; margin-bottom: 25px; color: var(--text-heading); font-size: 1.8rem;">Extrait Gratuit</h2>
+            <div class="modal-tabs">
+                <button class="modal-tab active" onclick="switchTab('new')">Nouveau</button>
+                <button class="modal-tab" onclick="switchTab('password')">J'ai un mot de passe</button>
+            </div>
+            
+            <!-- Onglet 1 : Formulaire -->
+            <div id="tab-new" class="tab-content active">
+                <p style="text-align: center; font-size: 0.95rem; color: var(--text-muted); margin-bottom: 25px;">Remplissez ce formulaire pour recevoir l'extrait par email.</p>
+                <form onsubmit="handleFormSubmit(event)">
+                    <div class="form-group"><label>Prénom</label><input type="text" required placeholder="Marie"></div>
+                    <div class="form-group"><label>Nom</label><input type="text" required placeholder="Dupont"></div>
+                    <div class="form-group"><label>Adresse Email</label><input type="email" required placeholder="marie@exemple.com"></div>
+                    <button type="submit" class="btn" style="width: 100%; padding: 14px; font-size: 1rem;">Recevoir l'extrait</button>
+                    <p id="form-success" class="success-text">✅ Extrait envoyé ! Vérifiez votre boîte mail.</p>
+                </form>
+            </div>
+
+            <!-- Onglet 2 : Mot de passe -->
+            <div id="tab-password" class="tab-content">
+                <p style="text-align: center; font-size: 0.95rem; color: var(--text-muted); margin-bottom: 25px;">Entrez le mot de passe fourni.</p>
+                <div class="form-group"><label>Mot de passe</label><input type="password" id="extrait-password" placeholder="••••••••"></div>
+                <button class="btn" style="width: 100%; padding: 14px; font-size: 1rem;" onclick="checkPassword()">Accéder au téléchargement</button>
+                <p id="password-error" class="error-text">Mot de passe incorrect.</p>
+                <p id="password-success" class="success-text">✅ Téléchargement en cours...</p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // --- GESTION DE LA MODALE ---
+        function openModal() { document.getElementById('extraitModal').style.display = 'flex'; }
+        function closeModal() { document.getElementById('extraitModal').style.display = 'none'; }
+
+        function switchTab(tabName) {
+            document.querySelectorAll('.tab-content').forEach(el => el.classList.remove('active'));
+            document.querySelectorAll('.modal-tab').forEach(el => el.classList.remove('active'));
+            document.getElementById('tab-' + tabName).classList.add('active');
+            event.target.classList.add('active');
+        }
+
+        // --- FORMULAIRE EXTRAIT ---
+        function handleFormSubmit(e) {
+            e.preventDefault();
+            document.getElementById('form-success').style.display = 'block';
+            setTimeout(() => {
+                window.open("https://drive.google.com/file/d/1pFPEMj8yXTlVt9SkfW6AuLenpH22fsNK/view", "_blank"); // Ouvre dans un nouvel onglet
+            }, 1500);
+        }
+
+        // --- MOT DE PASSE EXTRAIT ---
+        const MOT_DE_PASSE_EXTRAIT = "EXTRAIT2026"; // ⚠️ Change ce mot de passe si tu le souhaites
+        function checkPassword() {
+            const input = document.getElementById('extrait-password').value;
+            if (input === MOT_DE_PASSE_EXTRAIT) {
+                document.getElementById('password-error').style.display = 'none';
+                document.getElementById('password-success').style.display = 'block';
+                setTimeout(() => {
+                    window.open("https://drive.google.com/file/d/1pFPEMj8yXTlVt9SkfW6AuLenpH22fsNK/view", "_blank"); // Ouvre dans un nouvel onglet
+                }, 1000);
+            } else {
+                document.getElementById('password-error').style.display = 'block';
+                document.getElementById('password-success').style.display = 'none';
+            }
+        }
+    </script>
+</body>
+  </html>
