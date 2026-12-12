@@ -7,17 +7,17 @@
     <style>
         /* --- PALETTE DE COULEURS CLAIRE --- */
         :root {
-            --bg-main: #f8fafc;       /* Fond principal très clair */
-            --bg-card: #ffffff;       /* Fond des cartes */
-            --text-main: #334155;     /* Texte principal (gris foncé) */
-            --text-heading: #0f172a;  /* Texte des titres (presque noir) */
-            --text-muted: #64748b;    /* Texte secondaire */
-            --primary: #2563eb;       /* Bleu roi */
+            --bg-main: #f8fafc;
+            --bg-card: #ffffff;
+            --text-main: #334155;
+            --text-heading: #0f172a;
+            --text-muted: #64748b;
+            --primary: #2563eb;
             --primary-hover: #1d4ed8;
-            --accent: #f59e0b;        /* Orange/Ambre pour les CTA */
+            --accent: #f59e0b;
             --accent-hover: #d97706;
-            --accent-text: #ffffff;   /* Texte sur le bouton orange */
-            --border: #e2e8f0;        /* Bordures subtiles */
+            --accent-text: #ffffff;
+            --border: #e2e8f0;
         }
 
         * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -32,7 +32,6 @@
         h1, h2, h3, h4 { color: var(--text-heading); line-height: 1.2; }
         p { margin-bottom: 1.5rem; font-size: 1.1rem; }
         
-        /* --- BOUTONS --- */
         .btn { 
             display: inline-block; 
             background-color: var(--primary); 
@@ -69,11 +68,9 @@
         
         .sub-cta { display: block; margin-top: 15px; font-size: 0.9rem; color: var(--text-muted); }
 
-        /* --- SECTIONS --- */
         section { padding: 80px 0; border-bottom: 1px solid var(--border); }
         .section-title { font-size: 2.2rem; margin-bottom: 2rem; text-align: center; color: var(--text-heading); }
 
-        /* --- HERO --- */
         .hero { padding: 100px 0; background: linear-gradient(135deg, #eff6ff 0%, var(--bg-main) 100%); border-bottom: none; }
         .hero-content { display: flex; align-items: center; gap: 50px; }
         .hero-text { flex: 1; }
@@ -82,7 +79,6 @@
         .hero-image { flex: 1; text-align: center; }
         .hero-image img { max-width: 100%; height: auto; border-radius: 12px; box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04); }
 
-        /* --- GRILLES & CARTES --- */
         .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 30px; }
         .card { 
             background-color: var(--bg-card); 
@@ -95,41 +91,34 @@
         .card:hover { transform: translateY(-5px); box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1); }
         .card h3 { color: var(--primary); margin-bottom: 15px; font-size: 1.3rem; }
         
-        /* --- LISTES --- */
         .check-list { list-style: none; }
         .check-list li { position: relative; padding-left: 30px; margin-bottom: 15px; font-size: 1.05rem; }
         .check-list li::before { content: '✓'; position: absolute; left: 0; top: 0; color: var(--primary); font-weight: bold; font-size: 1.2rem; }
 
-        /* --- VIDÉOS --- */
         .video-feature { display: flex; align-items: center; gap: 40px; background: var(--bg-card); padding: 40px; border-radius: 16px; border-left: 6px solid var(--accent); box-shadow: 0 4px 6px -1px rgba(0,0,0,0.05); }
         .video-feature-text { flex: 1; }
         .video-feature-img { flex: 1; text-align: center; }
 
-        /* --- PROJET FORMA --- */
         .forma-section { display: flex; align-items: center; gap: 40px; }
         .forma-img { flex: 1; }
         .forma-img img { width: 100%; border-radius: 12px; border: 1px solid var(--border); box-shadow: 0 10px 15px -3px rgba(0,0,0,0.1); }
         .forma-text { flex: 1; }
 
-        /* --- TÉMOIGNAGES --- */
         .testimonial { background: var(--bg-card); padding: 30px; border-radius: 12px; font-style: italic; position: relative; border: 1px solid var(--border); box-shadow: 0 4px 6px -1px rgba(0,0,0,0.05); }
         .testimonial::before { content: '“'; font-family: Georgia, serif; font-size: 5rem; color: var(--primary); position: absolute; top: 0px; left: 20px; opacity: 0.1; line-height: 1; }
         .author { display: flex; align-items: center; margin-top: 20px; font-style: normal; font-size: 0.9rem; }
         .author-avatar { width: 45px; height: 45px; background: #eff6ff; color: var(--primary); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: bold; margin-right: 15px; }
         .author strong { color: var(--text-heading); display: block; }
 
-        /* --- TABLEAU --- */
         .table-offer { width: 100%; border-collapse: collapse; margin: 30px 0; background: var(--bg-card); border-radius: 12px; overflow: hidden; box-shadow: 0 4px 6px -1px rgba(0,0,0,0.05); border: 1px solid var(--border); }
         .table-offer th, .table-offer td { padding: 18px 25px; text-align: left; border-bottom: 1px solid var(--border); }
         .table-offer th { background-color: #f8fafc; color: var(--text-heading); font-weight: 600; }
         .table-offer tr:last-child td { font-weight: 700; font-size: 1.3rem; color: var(--accent); border-bottom: none; background-color: #fffbeb; }
 
-        /* --- FAQ --- */
         .faq-item { margin-bottom: 20px; background: var(--bg-card); padding: 25px; border-radius: 12px; border: 1px solid var(--border); box-shadow: 0 2px 4px -1px rgba(0,0,0,0.02); }
         .faq-item h4 { color: var(--text-heading); margin-bottom: 10px; font-size: 1.1rem; }
         .faq-item p { margin-bottom: 0; font-size: 1rem; color: var(--text-muted); }
 
-        /* --- STICKY BOTTOM BAR --- */
         .sticky-bar { 
             position: fixed; bottom: 0; left: 0; width: 100%; 
             background: rgba(255, 255, 255, 0.95); 
@@ -144,7 +133,6 @@
         .sticky-bar-price { color: var(--text-heading); font-weight: 800; font-size: 1.4rem; margin-right: 20px; }
         .sticky-bar .btn { padding: 10px 25px; font-size: 1.05rem; }
 
-        /* --- MODALE EXTRAIT --- */
         .modal-overlay { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(15, 23, 42, 0.6); z-index: 1000; align-items: center; justify-content: center; }
         .modal-content { background: var(--bg-card); padding: 35px; border-radius: 16px; width: 100%; max-width: 480px; position: relative; box-shadow: 0 25px 50px -12px rgba(0,0,0,0.25); }
         .close-modal { position: absolute; top: 15px; right: 20px; font-size: 1.8rem; color: var(--text-muted); cursor: pointer; background: none; border: none; transition: 0.2s; }
@@ -161,7 +149,6 @@
         .error-text { color: #ef4444; font-size: 0.9rem; margin-top: 10px; display: none; text-align: center; }
         .success-text { color: #10b981; font-size: 0.9rem; margin-top: 10px; display: none; text-align: center; font-weight: 600; }
 
-        /* --- RESPONSIVE --- */
         @media (max-width: 768px) {
             .hero { padding: 60px 0; }
             .hero-content, .forma-section, .video-feature { flex-direction: column; text-align: center; }
@@ -169,7 +156,6 @@
             .btn { width: 100%; }
             .btn-outline { width: auto; }
             
-            /* Correction de la barre du bas sur mobile */
             .sticky-bar-text { display: none; }
             .sticky-bar > div { width: 100%; justify-content: space-between; }
             .sticky-bar-price { white-space: nowrap; margin-right: 10px; }
@@ -185,7 +171,7 @@
             <div class="hero-text">
                 <h1>Du localhost à la production</h1>
                 <p>La méthode complète (62 pages + 17 vidéos) pour déployer votre application web comme un pro. Maîtrisez Git, Vercel, Docker et la sécurité.</p>
-                <a href="https://buy.stripe.com/6oU4gs5bTeOk7h9dUZ5Vu08" class="btn">Obtenir la formation — 39 €</a>
+                <a href="https://buy.stripe.com/bJedR2fQxcGceJB4kp5Vu0b" class="btn">Obtenir la formation — 39 €</a>
                 <span class="sub-cta">Garantie 14 jours · PDF + EPUB + Vidéos</span>
             </div>
             <div class="hero-image">
@@ -250,7 +236,6 @@
                     </ul>
                 </div>
                 <div class="video-feature-img">
-                    <!-- Représentation visuelle du téléphone -->
                     <div style="background: #f1f5f9; width: 200px; height: 350px; border-radius: 30px; border: 8px solid #cbd5e1; display: flex; align-items: center; justify-content: center; margin: 0 auto; box-shadow: 0 10px 15px -3px rgba(0,0,0,0.1);">
                         <span style="font-size: 3rem;">📱</span>
                     </div>
@@ -318,7 +303,7 @@
                     <p style="font-size: 1rem; color: var(--text-muted); margin-bottom: 15px;">Pas encore sûr ? Téléchargez les 10 premières pages.</p>
                     <button onclick="openModal()" class="btn btn-outline">📖 Obtenir l'extrait gratuit</button>
                 </div>
-                <a href="https://buy.stripe.com/6oU4gs5bTeOk7h9dUZ5Vu08" class="btn btn-accent" style="width: 100%;">Obtenir la formation — 39 €</a>
+                <a href="https://buy.stripe.com/bJedR2fQxcGceJB4kp5Vu0b" class="btn btn-accent" style="width: 100%;">Obtenir la formation — 39 €</a>
                 <p class="sub-cta" style="margin-top: 15px;">Garantie satisfait ou remboursé 14 jours.</p>
             </div>
         </div>
@@ -348,7 +333,7 @@
         <div class="sticky-bar-text">Du localhost à la production</div>
         <div style="display: flex; align-items: center;">
             <span class="sticky-bar-price">39 €</span>
-            <a href="https://buy.stripe.com/6oU4gs5bTeOk7h9dUZ5Vu08" class="btn btn-accent">Acheter</a>
+            <a href="https://buy.stripe.com/bJedR2fQxcGceJB4kp5Vu0b" class="btn btn-accent">Acheter</a>
         </div>
     </div>
 
@@ -362,7 +347,6 @@
                 <button class="modal-tab" onclick="switchTab('password')">J'ai un mot de passe</button>
             </div>
             
-            <!-- Onglet 1 : Formulaire -->
             <div id="tab-new" class="tab-content active">
                 <p style="text-align: center; font-size: 0.95rem; color: var(--text-muted); margin-bottom: 25px;">Remplissez ce formulaire pour recevoir l'extrait par email.</p>
                 <form onsubmit="handleFormSubmit(event)">
@@ -374,7 +358,6 @@
                 </form>
             </div>
 
-            <!-- Onglet 2 : Mot de passe -->
             <div id="tab-password" class="tab-content">
                 <p style="text-align: center; font-size: 0.95rem; color: var(--text-muted); margin-bottom: 25px;">Entrez le mot de passe fourni.</p>
                 <div class="form-group"><label>Mot de passe</label><input type="password" id="extrait-password" placeholder="••••••••"></div>
@@ -386,7 +369,6 @@
     </div>
 
     <script>
-        // --- GESTION DE LA MODALE ---
         function openModal() { document.getElementById('extraitModal').style.display = 'flex'; }
         function closeModal() { document.getElementById('extraitModal').style.display = 'none'; }
 
@@ -397,24 +379,22 @@
             event.target.classList.add('active');
         }
 
-        // --- FORMULAIRE EXTRAIT ---
         function handleFormSubmit(e) {
             e.preventDefault();
             document.getElementById('form-success').style.display = 'block';
             setTimeout(() => {
-                window.open("https://drive.google.com/file/d/1pFPEMj8yXTlVt9SkfW6AuLenpH22fsNK/view", "_blank"); // Ouvre dans un nouvel onglet
+                window.open("https://drive.google.com/file/d/1pFPEMj8yXTlVt9SkfW6AuLenpH22fsNK/view", "_blank");
             }, 1500);
         }
 
-        // --- MOT DE PASSE EXTRAIT ---
-        const MOT_DE_PASSE_EXTRAIT = "EXTRAIT2026"; // ⚠️ Change ce mot de passe si tu le souhaites
+        const MOT_DE_PASSE_EXTRAIT = "EXTRAIT2026";
         function checkPassword() {
             const input = document.getElementById('extrait-password').value;
             if (input === MOT_DE_PASSE_EXTRAIT) {
                 document.getElementById('password-error').style.display = 'none';
                 document.getElementById('password-success').style.display = 'block';
                 setTimeout(() => {
-                    window.open("https://drive.google.com/file/d/1pFPEMj8yXTlVt9SkfW6AuLenpH22fsNK/view", "_blank"); // Ouvre dans un nouvel onglet
+                    window.open("https://drive.google.com/file/d/1pFPEMj8yXTlVt9SkfW6AuLenpH22fsNK/view", "_blank");
                 }, 1000);
             } else {
                 document.getElementById('password-error').style.display = 'block';
@@ -423,4 +403,4 @@
         }
     </script>
 </body>
-  </html>
+</html>
